@@ -37,3 +37,9 @@ Or manually: clone and symlink the folders under `skills/` into your agent's ski
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## A task to try
+
+Inspect a settings row at larger text sizes. Check whether the label, value and available action remain legible.
+
+Open [ios-typography](skills/ios-typography/SKILL.md).
