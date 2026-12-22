@@ -84,25 +84,6 @@ Apple counts spaces + punctuation toward every limit.
 - **Privacy nutrition labels** are mandatory and must match real data collection (drives the "App Privacy" card). They're declared in App Store Connect, separate from this metadata, and must agree with your privacy policy and `PrivacyInfo.xcprivacy`. Mismatch = rejection + trust hit.
 
 ## 7. Mistakes that read as cheap / amateur
-Text/app-name baked into the icon · a screenshot or full UI crammed into the icon · self-applied rounded corners (double-mask) · transparency/alpha in the icon (auto-reject) · a flat PNG icon with no dark/mono variant on iOS 26/27 (looks dead in tinted/clear, and skips iOS 27's auto refraction) · screenshots that are raw device captures with no caption/story · value prop buried in shot 4 · keyword stuffing the app name ("Greg: Macro Calorie Diet AI Tracker Planner") · fake "#1"/award/rating badges · English overlays on a localized page · landscape phone screenshots for a portrait app · an HEVC preview video (silent rejection).
+Text/app-name baked into the icon · a screenshot or full UI crammed into the icon · self-applied rounded corners (double-mask) · transparency/alpha in the icon (auto-reject) · a flat PNG icon with no dark/mono variant on iOS 26/27 (looks dead in tinted/clear, and skips iOS 27's auto refraction) · screenshots that are raw device captures with no caption/story · value prop buried in shot 4 · keyword stuffing the app name ("Tasks: Planner Project List Reminder Calendar") · fake "#1"/award/rating badges · English overlays on a localized page · landscape phone screenshots for a portrait app · an HEVC preview video (silent rejection).
 
-## 8. Greg application
-Greg = native SwiftUI **iOS 26/27** nutrition app; **cobalt `#2C50F0`** + Figtree; loop **plan → log → adapt → shop → measure**; **US-only launch**.
-
-- **Icon mark (no words):** a single cobalt Liquid Glass mark on a cobalt-tinted field — the cleanest read is an **adaptive-loop / arc-arrow or a simple plate-ring** glyph, not a fork-and-knife cliché. Foreground = the white/light glyph layer with specular highlight; background = the cobalt field. No "Greg" lettering. Author in Icon Composer from one 1024 master.
-  - **Default (light):** cobalt field, bright white glyph.
-  - **Dark:** near-black/translucent field, glyph glows cobalt.
-  - **Mono:** a single clean white glyph silhouette — must hold up as both **tinted** (system accent) and **clear** (frosted glass). Simplify until it survives at 40px in one color.
-  - **iOS 27:** ship Greg's icon as a real layered `.icon` and it gains the dimensional refraction free on iOS 27 — no separate asset. Optionally annotate the cobalt field/glyph in Icon Composer for a touch of refraction, but keep the arc/plate mark legible at 40px first. Export the **flattened** version for the App Store listing, press, and web.
-- **3-screenshot App Store story (portrait, 1320×2868, OCR-honest):**
-  1. **"Plan a day that fits you"** — the plan/Today screen with macro targets. Value prop top-left.
-  2. **"Logged off-plan? It adapts."** — the adapt step showing a meal swap after a real log. This *is* the differentiator — make it shot 2.
-  3. **"Shop the exact plan"** — the generated grocery list. (Optional shot 4: the measure/trend screen.)
-- **Metadata, honest (no dark patterns — Greg's rule):**
-  - **Name (≤30):** `Greg — Adaptive Nutrition` (24).
-  - **Subtitle (≤30):** `Plans that adapt when you do` (28) — a real claim, no "#1".
-  - **Keywords (≤100):** `macro,calorie,meal,plan,adapt,grocery,nutrition,protein,diet,track,log,barcode` — single words, none repeating name/subtitle.
-  - **Promo text:** save for a US-launch line; swap without a build.
-  - No fabricated ratings/badges; let the in-app rating prompt earn reviews; ensure the **privacy nutrition label** matches real collection before submit.
-
-Pairs with: `ios-color-and-materials` (cobalt + Liquid Glass material), `ios-sf-symbols-and-icons` (glyph/weight language), `iconography-and-imagery` (icon grid, optical sizing, export), `ios26-hig-patterns` (Liquid Glass system context).
+Related skills, when installed, include `ios-color-and-materials`, `ios-sf-symbols-and-icons`, `iconography-and-imagery`, `ios26-hig-patterns`.

@@ -109,7 +109,7 @@ Respect **Reduce Motion**: gate non-essential chart animation on `@Environment(\
 For "X left / Y goal", the SwiftUI **`Gauge`** is the HIG-native primitive:
 ```swift
 Gauge(value: consumed, in: 0...goal) {
-    Text("Calories")
+    Text("Total")
 } currentValueLabel: {
     Text("\(Int(goal - consumed))").monospacedDigit()      // "left"
 }
@@ -149,12 +149,4 @@ BarMark(x: .value("Day", p.label), y: .value("Calories", p.kcal))
 ```
 **Author a full descriptor** for a real Audio Graph (axes + series) via `.accessibilityChartDescriptor(_:)` and a type conforming to `AXChartDescriptorRepresentable`, building an `AXChartDescriptor` from `AXNumericDataAxisDescriptor` / `AXCategoricalDataAxisDescriptor` + `AXDataSeriesDescriptor`. Always: redundant color+shape (§8), Dynamic Type labels (§8), and a one-line text summary near the chart for cognitive accessibility (see `ios-accessibility`).
 
-## 10. Greg application
-Greg = native SwiftUI iOS 26 nutrition app; **cobalt `#2C50F0`** primary, macro trio **protein = pink / carbs = yellow / fat = mint** (drive these from asset colors, never literals). The **Progress** screen (per Greg's docs, daily-metric charts live on Progress, not Today):
-- **30-day weight trend** — `LineMark` (`.catmullRom`) + faint `AreaMark` fill in cobalt; `.chartYScale` zoomed (trend, not magnitude → non-zero baseline OK, labeled "kg"); a `RuleMark` at goal weight; `.chartXSelection` + `RuleMark` lollipop tooltip; `.chartScrollableAxes(.horizontal)` with `.chartXVisibleDomain(length:)` ≈ 14 days.
-- **Weekly digest** — `BarMark`, one bar per day, **Y domain from 0** (bars = magnitude); selected bar highlighted; calorie target as a dashed `RuleMark`.
-- **"Calories left" ring** — `Gauge(value: consumed, in: 0...goal).gaugeStyle(.accessoryCircularCapacity).tint(cobalt)`, or the §7 custom `Trim` arc for a thicker branded ring; center value `.rounded.monospacedDigit()`, label "left".
-- **Macro composition** — stacked `BarMark` (or a `SectorMark` donut) with `.foregroundStyle(by:)` pinned to the pink/yellow/mint scale; `.symbol(by:)`/direct labels for color-blind safety.
-- **Accessibility on every chart:** keep the auto AX tree; add `.accessibilityLabel/.accessibilityValue` per mark and an `.accessibilityChartDescriptor` on the weight trend so VoiceOver users get an Audio Graph (e.g. value: `"\(Int(kg)) kilograms"`). The custom ring is **not** auto-accessible — give it an explicit label/value (§7). Per Greg's product rule, charts only *display* deterministic values — they never set targets.
-
-Pairs with: `ios-color-and-materials` (semantic chart colors, dark mode), `ios-typography` (axis/value labels, monospaced digits), `ios-accessibility` (VoiceOver, Audio Graphs, Dynamic Type), `data-visualization` (encoding choice & honesty, platform-agnostic).
+Related skills, when installed, include `ios-color-and-materials`, `ios-typography`, `ios-accessibility`, `data-visualization`.

@@ -54,11 +54,4 @@ Source: Apple HIG **Patterns**, **Motion**, **Accessibility**, **Playing haptics
 - **Text scaling:** support enlargement to **≥200%** via **Dynamic Type**; minimize truncation; stack layouts at large sizes; keep primary elements near the top.
 - **Don't convey info by color alone**; prefer system colors (accessible variants auto-adapt). **Label every interactive element** for VoiceOver. Provide non-gesture alternatives to every gesture. Respect Reduce Motion / Dim Flashing Lights. Audit with **Accessibility Inspector**; declare support via **Accessibility Nutrition Labels**.
 
-## Greg application (safety-critical)
-- **Allergy hard-stops:** deliver via **multiple channels** (red + icon + text + Error haptic), in the solid content layer, with a non-color signal — never color alone. This is a true alert/blocking case.
-- **AI proposals → user accepts:** every adaptive target change is a *proposal* the user confirms; success is quiet, failures are surfaced. Targets/macros need deterministic validation before display (project rule).
-- **Permissions:** request camera (barcode/photo) and mic (voice log) **at first use of that modality**, each with a specific purpose string and a "Continue"-only priming screen if needed — never at launch.
-- **Account deletion + data export** must be in-app and easy to find (launch gate).
-- Use **Selection** haptics on the WeekStrip/picker, **Success** on a confirmed log, **Error** on an allergy stop — consistently, sparingly.
-
-Pairs with: `ios-components` (the controls), `ios-color-and-materials` (contrast), `onboarding-and-empty-states`, `ethical-design-and-dark-patterns`.
+Related skills, when installed, include `ios-components`, `ios-color-and-materials`, `onboarding-and-empty-states`, `ethical-design-and-dark-patterns`.

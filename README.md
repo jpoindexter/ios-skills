@@ -6,6 +6,12 @@ An iOS 26/27 Human Interface Guidelines field manual for coding agents — concr
 
 Works with any agent that reads markdown skills: Claude Code, Codex CLI, Gemini CLI, Copilot, Cursor.
 
+## Apply the skills to your app
+
+Start with `$ios` and name the screen, deployment target and interaction to evaluate. The dispatcher selects from 14 companion references. Use the app’s actual color roles, typography, content and navigation. Treat example identifiers and sample values as placeholders.
+
+Try `$ios Review the empty and loaded states of our search screen at the largest Dynamic Type size.` Check the result with VoiceOver and Reduce Motion where relevant.
+
 ## Install
 
 ```bash

@@ -186,15 +186,4 @@ New *interaction* motion APIs; SwiftUI owns the animation — don't hand-roll th
 
 > **Verify-at-source flag:** these names match WWDC26 session/community coverage (session 271 "Build powerful drag and drop in SwiftUI") but the *exact* signatures (`.reorderContainer(for:_:)` argument shape, `appearsActive` semantics) shifted across betas — confirm against the iOS 27 SDK / current Apple docs before shipping, and don't quote a precise closure signature as final.
 
-## 17. Greg application
-Cobalt #2C50F0 primary, Figtree Medium display, color-blocked macro tiles (pink/yellow/mint), black photo-detail log screen, metrics on **Progress**, **F21** home-screen widgets.
-- **Calorie ring fill:** animate the trim with `.smooth(duration: 0.4)` on `value: caloriesConsumed`; let the cobalt arc sweep, never snap. The center number rolls via `.contentTransition(.numericText())` + `.monospacedDigit()`, triggered in the same `withAnimation`.
-- **Macro tiles (pink/yellow/mint):** on log, `.snappy` the height/value change; a `.symbolEffect(.bounce, value:)` on the tile's SF Symbol; light `.sensoryFeedback(.selection, ...)`. Keep bounce subtle — these are data, not toys.
-- **Adaptation card entrance:** `.transition(.move(edge: .bottom).combined(with: .opacity))` inside `withAnimation(.smooth)`; if it's a hero suggestion, a single `.snappy` settle, not `.bouncy`.
-- **Photo-detail log screen (black):** tap a meal thumbnail → `.navigationTransition(.zoom(sourceID:in:))` so the photo expands into the detail; pair with `matchedTransitionSource` on the grid cell.
-- **Streak celebration (Progress):** a one-shot `PhaseAnimator` (scale 0→1.2→1) + `.bouncy(duration: 0.4)` + `.sensoryFeedback(.success, ...)` — the *only* place bounce is warranted.
-- **Widgets (F21):** WidgetKit animates value changes automatically on timeline refresh; use `.contentTransition(.numericText())` on the calorie/macro readout. No interactive/looping motion in widgets.
-- **Reorderable lists (iOS 27, where a list is user-ordered — saved logs, a grocery list):** prefer **`.reorderable()`** + `.reorderContainer(for:_:)` over a hand-built drag gesture; let SwiftUI drive the lift/settle, apply the `ReorderDifference` to the store, and don't wrap the model write in a competing spring. Reserve for genuinely ordered lists — don't add drag affordances to read-only feeds.
-- **Reduce Motion fallback (ship in the same slice):** gate every spatial animation above — ring fills as a `.opacity` cross-fade (no sweep), zoom → fade, streak celebration → a static state, no parallax. Counter rolls may stay (purely textual). Test at the largest a11y text size *with* Reduce Motion on.
-
-Pairs with: `ios-components` (sheets/bars motion), `ios-color-and-materials` (Liquid Glass), `ios-gestures-and-haptics` (sensoryFeedback + interruptible springs), `accessibility-and-inclusive-design` (Reduce Motion / vestibular safety).
+Related skills, when installed, include `ios-components`, `ios-color-and-materials`, `ios-gestures-and-haptics`, `accessibility-and-inclusive-design`.

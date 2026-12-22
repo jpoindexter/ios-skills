@@ -42,7 +42,7 @@ When you use the standard material, glass responds to system settings automatica
 - **Increase Contrast** → elements go predominantly black/white with a contrasting border.
 - **Reduce Motion** → reduces effect intensity, disables elastic properties.
 
-For Greg specifically: keep **safety-critical text in the solid content layer** (allergy hard-stops, macro/calorie numbers) — never floating on *clear* glass. Test every glass screen with all three settings ON. Branch in code via the existing `\.accessibilityReduceTransparency` / `\.accessibilityReduceMotion` environment keys.
+Keep essential information on a stable, legible surface. Test text near translucent controls with the supported accessibility settings and contrasting backgrounds.
 
 **iOS 27 / v2 — the transparency slider is NOT an accessibility toggle (it's a default for everyone).** Separate from Reduce Transparency, iOS 27 adds a user-facing **Liquid Glass transparency slider** (in Settings, also offered on the iPhone setup screen) that dials all glass from fully tinted toward fully clear — Apple's direct response to iOS 26 readability complaints. SwiftUI glass tint **responds to it automatically** with no code. Consequence: you can no longer assume the regular-variant default translucency — a mainstream (not just low-vision) user may have already pushed your chrome toward clear, so legibility of anything *over* glass must hold across the slider's range, not just at the default.
 
@@ -129,16 +129,9 @@ Don't rebuild — most of this is automatic on the iOS 27 build. The net for des
 - **Material retuned for legibility.** v2 "diffuses complex content behind it much more effectively, while also creating more depth and separation" (Apple keynote). The original WWDC25 glass over busy content was the chief complaint; v2 is the fix. Re-check any screen you previously hacked for contrast — the hack may now be redundant.
 - **User transparency slider** (Settings + setup screen) → glass spans fully-tinted ↔ fully-clear for everyone. Auto-honored in SwiftUI. See §3/§4: design legibility across the range, not at one default.
 - **`appearsActive` inactive-window dimming** (§6) — iPad windows dim when inactive; custom glass opts in manually.
-- **Sidebars now extend to the window edge**, with refraction continuing *beneath* them rather than stopping at the boundary; **sidebar icons keep their color** (was a v1 complaint). (Relevant to iPad/Mac, not Greg's iPhone tab UI.)
-- **App icons gain dimensional Liquid Glass layers baked into the artwork itself** (building on the WWDC25 first-party icon redesign). ⚠️ Verify-at-source: exact Icon Composer / asset-format requirements for shipping a v2-layered icon are not pinned here — confirm in Xcode 27 / HIG before producing Greg's AppIcon.
+- **Sidebars now extend to the window edge**, with refraction continuing *beneath* them rather than stopping at the boundary; **sidebar icons keep their color** (was a v1 complaint).
+- **App icons gain dimensional Liquid Glass layers baked into the artwork itself** (building on the WWDC25 first-party icon redesign). ⚠️ Verify-at-source: exact Icon Composer / asset-format requirements for shipping a v2-layered icon are not pinned here — confirm in Xcode 27 / HIG before producing the app icon.
 - **Tab/navigation bars refreshed** under v2; **tab-bar search re-integration** is called out for iOS 27. ⚠️ Verify-at-source: no confirmed *new* tab/search API symbol beyond the §5 set (`Tab(role:.search)`, `.searchToolbarBehavior(.minimize)`, `.tabBarMinimizeBehavior`) — treat v2 tab/search changes as appearance + behavior until an SDK symbol is confirmed.
 - **No renamed glass APIs.** `glassEffect` / `GlassEffectContainer` / `glassEffectID` / `.interactive()` were **not** announced as changed at WWDC26 — same symbols, v2 material. ⚠️ Verify-at-source if you see beta release-note churn.
 
-## 9. Greg application
-- Let the system render chrome glass; theme only `.tint(tangerine)` + your own content surfaces. Never force the tab bar opaque (that's the "white bar" bug — reserves a dead inset, kills content-scrolls-under).
-- Put the tangerine accent in the **content layer** (primary button fill, key numbers), not on the bars.
-- Keep `GregCard` and data rows **solid** (standard materials/fills), not glass — they're content.
-- If adopting `.tabViewBottomAccessory`, use it for a persistent "log food" affordance, not decoration.
-- **iOS 27 / v2:** Greg gets the v2 material free on the iOS 27 build — but the **transparency slider means a user can push chrome toward clear**, so re-verify that allergy hard-stops, macro/calorie numbers, and any text near the bars stay legible at the *clear* end, not just the default. The solid-content-layer rule for safety-critical text matters more now, not less.
-
-Pairs with: `ios-color-and-materials` (material levels + semantic color), `ios-components` (bar behavior), `ios26-hig-patterns` (field manual).
+Related skills, when installed, include `ios-color-and-materials`, `ios-components`, `ios26-hig-patterns`.

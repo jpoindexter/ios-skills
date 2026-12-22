@@ -44,10 +44,4 @@ iOS/iPadOS/macOS/watchOS icons are **layered** (a background layer + one or more
 
 **Design rules:** embrace simplicity / minimal shapes; consider filled, overlapping shapes with transparency for depth; prefer **vector** (SVG/PDF) layers, PNG for mesh gradients; **let the system add highlights/shadows/blurs/glows** — don't bake them in; full-bleed opaque background; **include text only when essential** (no localization/accessibility, often redundant); prefer illustration over photos; **don't replicate Apple hardware or standard UI components**.
 
-## 3. Greg application
-- Tab bar uses **filled** SF Symbols; toolbar uses outline. Match symbol weight to nearby label weight.
-- Use **monochrome + tangerine tint** for primary-action symbols; reserve **multicolor/variable color** for nutrition/progress meaning (e.g., variable color on a "remaining calories" ring symbol communicates fill state).
-- Every icon-only control needs an accessibility label.
-- For the app icon: design a simple layered mark (square, unmasked), let Icon Composer apply glass + generate dark/tinted variants — don't ship a pre-rounded flat PNG.
-
-Pairs with: `ios-color-and-materials` (rendering color), `ios-typography` (weight matching), `ios-components` (where fill vs outline applies).
+Related skills, when installed, include `ios-color-and-materials`, `ios-typography`, `ios-components`.

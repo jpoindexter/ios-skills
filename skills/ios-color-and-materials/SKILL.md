@@ -55,10 +55,4 @@ Source: Apple HIG **Color**, **Dark Mode**, and **Materials** pages + **WWDC 202
 ## 6. Color management
 sRGB is fine on most displays; use **Display P3, 16 bits/channel, PNG** on wide-gamut displays. Provide color-space-specific asset variants when very-similar P3 colors or P3 gradients clip on sRGB.
 
-## 7. Greg application
-- Greg's tangerine is a **content-layer accent** (primary button fill, key numbers) applied **sparingly** — not on the bars.
-- Build surfaces from the **grouped** background set (canvas → grouped card → nested) so hierarchy + dark mode + elevation all come free.
-- Keep allergy/safety text at `label` on a solid (`.regular`/`.thick`) surface — never low-vibrancy on a thin material. On iOS 27 this also makes it **immune to the user transparency slider** (§3): glass-backed safety text could drop below the 4.5:1 floor if a user tints glass up — a solid surface can't.
-- Define every custom Greg color as a Color Set with light+dark+increased-contrast; never hard-code hex in views (the current `Color(hex:)` tokens should become asset-catalog Color Sets before ship for proper dark-mode + contrast adaptation).
-
-Pairs with: `ios-liquid-glass-swiftui`, `ios-motion-and-accessibility` (contrast), `ios-typography`.
+Related skills, when installed, include `ios-liquid-glass-swiftui`, `ios-accessibility`, `ios-typography`.

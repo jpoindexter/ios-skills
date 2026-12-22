@@ -48,11 +48,4 @@ Source: Apple HIG component pages + "What's new in SwiftUI" WWDC26 (session 269)
 - **Progress:** prefer **determinate** when duration is known; report accurately, keep it moving; *"don't switch from the circular style to the bar style."* iOS pull-to-refresh control optional.
 - **Gauge:** single value in a range (standard = indicator, capacity = fill); succinct value + endpoint labels for VoiceOver.
 
-## Greg application
-- Bottom **tab bar** for the 3–5 top sections (filled symbols); **toolbar** `+` for actions, not navigation.
-- "Log food" flows open as a **sheet** at `.medium` (progressive disclosure), draggable to `.large`.
-- Allergy/irreversible confirmations: **action sheet** with destructive-styled choice on intentional actions; reserve **alerts** for true safety stops.
-- Profile/targets editing: **inset-grouped list**; switches only in rows; numeric entry with a stepper+field and the right keyboard type.
-- One prominent (tangerine) primary button per screen; everything else secondary/plain.
-
-Pairs with: `ios-liquid-glass-swiftui`, `ios-flows-and-patterns` (modality/feedback), `ios26-hig-patterns`.
+Related skills, when installed, include `ios-liquid-glass-swiftui`, `ios-flows-and-patterns`, `ios26-hig-patterns`.

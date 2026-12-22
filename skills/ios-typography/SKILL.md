@@ -1,6 +1,6 @@
 ---
 name: ios-typography
-description: iOS typography applied — the SF family system (SF Pro / Pro Rounded / Mono / New York), Dynamic Type built-in text styles + their point sizes, weights to prefer/avoid, type pairing and label-vs-value hierarchy for a minimal health/nutrition app, tabular/monospaced digits for data, and the concrete SwiftUI font APIs. Use when setting any type on a native iOS screen or building a type scale.
+description: iOS typography applied — the SF family system (SF Pro / Pro Rounded / Mono / New York), Dynamic Type built-in text styles + their point sizes, weights to prefer/avoid, type pairing and label-vs-value hierarchy for data-rich screens, tabular/monospaced digits for data, and the concrete SwiftUI font APIs. Use when setting any type on a native iOS screen or building a type scale.
 tags: [ios, typography, dynamic-type, sf-pro, swiftui, fonts, hig]
 ---
 # iOS typography — Dynamic Type, SF, and data-grade numerics
@@ -41,18 +41,18 @@ Weights run Ultralight→Black. **Don't embed system fonts** — use the `Font.D
 - **Prefer:** Regular, Medium, Semibold, Bold.
 - **Avoid:** Ultralight / Thin / Light on body or UI text — fragile, low-contrast, reads "designery but cheap." Reserve only for very large display numerals, if at all.
 
-## 4. Pairing & hierarchy for a minimal health/nutrition app
+## 4. Pairing & hierarchy for data-rich screens
 - **One family; build hierarchy from size + weight + color + spacing**, not from many fonts. Use the built-in styles: Large Title = the screen's single title; Title 2 = section heads; Headline = eyebrow/label; Body = content; Subheadline/Footnote = secondary; Caption = metadata. **A tight scale (≈6–8 steps) is the biggest "looks designed" signal** — don't invent intermediate sizes.
 - **Serif vs SF:** keep all chrome + data in **SF**; reach for **New York** only on an editorial reading surface (an insight/article screen). Serif in dense data UI usually hurts.
-- **Rounded for big numbers:** `.fontDesign(.rounded)` on large calorie/macro counts gives the friendly modern health-app feel (FoodNoms/Cal-AI) without breaking HIG.
-- **Label-vs-value pattern (reads premium):** a small Semibold/uppercase **caption label** (e.g. "PROTEIN", 12–13pt, secondary color) above a **large value** (rounded, 28–34pt, primary color). The value dominates by size + color; the label recedes — **don't** make the label heavier to compete.
+- **Large values.** Use a rounded face only when it fits the visual identity. Compare digit widths and readability at the supported text sizes.
+- **Label and value.** Keep the label close to the value. Use semantic text styles to express their relative importance and check the pair at larger sizes.
 
 ## 5. Data-grade numerics (critical)
-**Apply `.monospacedDigit()` to every number that updates or stacks in a column** — calorie counts, macro grams, weights. It fixes digit width so values don't "jitter" or misalign as digits change, while leaving text proportional. Omitting it is a top "amateur" tell.
+**Apply `.monospacedDigit()` to every number that updates or stacks in a column** — totals, timers and measurements. It fixes digit width so values don't "jitter" or misalign as digits change, while leaving text proportional. Omitting it is a top "amateur" tell.
 
 ## 6. SwiftUI font APIs
 ```swift
-Text("Calories").font(.headline)                 // built-in, scales — PREFER
+Text("Total").font(.headline)                 // built-in, scales — PREFER
 Text("1,840")
     .font(.system(.largeTitle, design: .rounded)) // style + family, still scales
     .fontWeight(.bold)
@@ -68,10 +68,4 @@ Custom fonts **must** use `relativeTo:` or they ignore the user's text-size sett
 ## 7. Mistakes that read as cheap
 Oversized/multiple competing Large Titles · thin weights on small text · too many bespoke sizes · non-tabular numbers in data columns · hard-coded `.system(size:)` that never scales (a11y failure) · using **weight as the only hierarchy tool** (bolding everything).
 
-## 8. Greg application
-- Replace ad-hoc `.font(.system(size: 38, design: .serif))` titles with built-in styles; reserve one Large Title per screen.
-- Calorie/macro readouts: `.system(.largeTitle/.title, design: .rounded).monospacedDigit()`; labels in `.caption`/`.footnote` secondary color.
-- Drop the serif display face from data UI (keep SF/SF Rounded); New York only if an insight/reading screen ships.
-- Audit at the largest accessibility text size — primary numbers stay near the top, layouts stack rather than truncate.
-
-Pairs with: `ios-layout-and-grid` (baseline/leading rhythm), `ios-color-and-materials` (label vs value color), `ios-sf-symbols-and-icons` (weight matching).
+Related skills, when installed, include `ios-layout-and-grid`, `ios-color-and-materials`, `ios-sf-symbols-and-icons`.

@@ -67,19 +67,19 @@ One `DynamicIsland { }` builder declares every presentation; the system chooses 
 - **Minimal** — `minimal` (a tiny capsule/circle, shown when several activities compete).
 - **Expanded** (long-press) — `DynamicIslandExpandedRegion(.leading / .trailing / .center / .bottom)`.
 ```swift
-ActivityConfiguration(for: FastAttributes.self) { ctx in
-  FastLockScreenView(state: ctx.state)            // Lock Screen + StandBy
+ActivityConfiguration(for: TimerAttributes.self) { ctx in
+  TimerLockScreenView(state: ctx.state)            // Lock Screen + StandBy
     .activityBackgroundTint(.black.opacity(0.25))
 } dynamicIsland: { ctx in
   DynamicIsland {
     DynamicIslandExpandedRegion(.leading)  { Image(systemName: "timer") }
-    DynamicIslandExpandedRegion(.trailing) { Text(ctx.state.kcalLeft, format: .number).monospacedDigit() }
-    DynamicIslandExpandedRegion(.center)   { Text("Fasting") }
+    DynamicIslandExpandedRegion(.trailing) { Text(ctx.state.remainingCount, format: .number).monospacedDigit() }
+    DynamicIslandExpandedRegion(.center)   { Text("Running") }
     DynamicIslandExpandedRegion(.bottom)   { ProgressView(value: ctx.state.fraction) }
   } compactLeading:  { Image(systemName: "timer") }
     compactTrailing: { Text(ctx.state.endDate, style: .timer).monospacedDigit() }
     minimal:         { Image(systemName: "timer") }
-  .widgetURL(URL(string: "greg://today"))
+  .widgetURL(URL(string: "example://timer"))
 }
 ```
 Keep **compact** to a glyph + one short value; the timer `Text(style:)`/`timerInterval:` styles count down without reloads.
@@ -94,12 +94,12 @@ Widgets don't navigate inside themselves.
 Controls extend an app into **Control Center, the Lock Screen, and the Action button** — also WidgetKit, but a distinct type.
 - **`ControlWidget`** → `ControlWidgetButton` (one-shot action) or **`ControlWidgetToggle`** (binary state). Both run via App Intents; a toggle pairs with a **`SetValueIntent`** (`Bool`), and live state comes from a **`ControlValueProvider`**.
 ```swift
-struct StartFastControl: ControlWidget {
+struct TimerControl: ControlWidget {
   var body: some ControlWidgetConfiguration {
-    StaticControlConfiguration(kind: "studio.theft.greg.fast") {
-      ControlWidgetToggle("Fast", isOn: FastState.isActive,
-                          action: ToggleFastIntent()) { on in
-        Label(on ? "Fasting" : "Start fast", systemImage: "timer")
+    StaticControlConfiguration(kind: "com.example.app.timer") {
+      ControlWidgetToggle("Timer", isOn: TimerState.isActive,
+                          action: ToggleTimerIntent()) { on in
+        Label(on ? "Running" : "Start timer", systemImage: "timer")
       }
     }
   }
@@ -120,12 +120,4 @@ A control is a **single tap target** — no layout. Reflect real app state so it
 ## 11. Mistakes that read as cheap / amateur
 One layout scaled across families instead of a per-`widgetFamily` design · **no `containerBackground`** (broken-looking in StandBy/Smart Stack/iOS 26 glass) · color carried only in a background that tinted/accented mode discards · non-tabular digits that jitter on a timer (use `.monospacedDigit()` / `Text(style: .timer)`) · trying to run real logic on tap instead of an App Intent or deep link · tiny crowded tap targets · expecting real-time reloads and burning the budget · a Live Activity used for ambient content (should be a widget/notification) · accessory widgets designed in full color that vanish in monochrome.
 
-## 12. Greg application — roadmap F21 (home-screen widgets)
-Greg = native SwiftUI iOS 26 nutrition app; **cobalt #2C50F0** + **Figtree**, hero metric **"calories left" + a ring**; Progress has streak + weight trend. Concrete build:
-- **`systemSmall` "Calories left"** — big rounded `.monospacedDigit()` number over a thin macro ring; `containerBackground(.fill.tertiary, for: .widget)`; whole-widget `widgetURL("greg://log")`. **`systemMedium`** — same ring + a 3-bar protein/carbs/fat strip + a **`Link`** "Log" button (or an App Intent quick-add).
-- **Lock Screen `.accessoryCircular`** — a `Gauge`/ring of fraction-of-budget-used (monochrome-safe, no color-only meaning). **`.accessoryRectangular`** — "1,840 left · P/C/F" two lines.
-- **Live Activity + Dynamic Island** for an **active fast or meal-prep timer**: Lock Screen card with the countdown + calorie-progress ring; compact = `timer` glyph + `Text(style: .timer)`; expanded `.bottom` = `ProgressView(value: fraction)`; `widgetURL("greg://today")`. End on completion with `.default`.
-- **Color rule:** put cobalt in the **content** (ring stroke, number), expect Tint/accented modes to flatten it — never rely on a cobalt background. Tag any food image `.widgetAccentedRenderingMode(.fullColor)`. Keep all of it inside §11's amateur-tells list.
-- **iOS 27 check:** the v2 transparency slider makes the glass behind the widget **user-variable** — verify the "calories left" number and ring stay legible at both maximum clarity and full tint, not just the default. Live Activity timer must read on the Lock Screen, in the Dynamic Island, *and* on the Mac menu bar / CarPlay (§5) without phone-only geometry.
-
-Pairs with: `ios-components` (buttons/controls), `ios-color-and-materials` (tint/glass/vibrancy), `ios-charts-and-data-visualization` (the ring/gauge), `ios26-hig-patterns` (Liquid Glass system behavior).
+Related skills, when installed, include `ios-components`, `ios-color-and-materials`, `ios-charts-and-data-visualization`, `ios26-hig-patterns`.

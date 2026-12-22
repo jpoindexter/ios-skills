@@ -37,7 +37,7 @@ Apple ships these as user toggles; your app inherits some for free and must hono
 
 **Custom fonts must scale.** A bare `Font.custom(_:size:)` ignores Dynamic Type — always pass `relativeTo:`:
 ```swift
-Text("1,840").font(.custom("Figtree-Medium", size: 36, relativeTo: .largeTitle)) // scales
+Text("1,840").font(.custom("YourFont-Medium", size: 36, relativeTo: .largeTitle)) // scales
 ```
 **Scale non-text metrics** (icon, padding, custom frame) with `@ScaledMetric` so they grow with the font:
 ```swift
@@ -154,13 +154,4 @@ func testTodayScreenAccessibility() throws {
 ## 9. Mistakes that read as cheap / amateur
 Icon-only buttons with **no `accessibilityLabel`** (VoiceOver/Voice Control say "button"/"tap 7") · meaning carried by **color alone** (red=bad, green=good) · hard-coded `.font(.system(size:))` that ignores Dynamic Type · rows that **truncate at AX5** instead of reflowing · putting state in the **label** so VoiceOver doesn't re-announce it on change (use **value**) · tappable `Text().onTapGesture` instead of `Button` (invisible to Switch/Full Keyboard Access) · sub-44 pt targets · decorative images not hidden (VoiceOver reads "image, image, image") · animations that ignore Reduce Motion · never running an audit.
 
-## 10. Greg application
-Greg = native SwiftUI iOS 26 nutrition app — cobalt **#2C50F0** primary, Figtree (Medium/600), color-blocked macro tiles (pink/yellow/mint), a black photo-detail log screen, charts on Progress.
-- **Macro tiles must not rely on color alone.** Pink/yellow/mint distinguish protein/carbs/fat *visually* — but the tile already shows the macro **name + grams**, so keep that text visible and never collapse a tile to just its color. Each tile: `.accessibilityElement(children: .combine)` + `.accessibilityLabel("Protein")` + `.accessibilityValue("92 of 140 grams")` (not "92/140" — spell it).
-- **Verify contrast on the literal surfaces:** cobalt #2C50F0 on white as button/text (needs ≥4.5:1 for text, ≥3:1 as a large control — confirm with a checker, it's borderline as small text) and **dark text on the yellow tile** (yellow is the dangerous one — must clear 4.5:1; darken the text or the tile if not). White text on the black photo-log screen is fine.
-- **Dynamic Type on the calorie hero:** the big remaining-calories number uses `.font(.largeTitle/.title, design:…).monospacedDigit()` with Dynamic Type on; at AX5 it grows to ~53 pt — let the layout stack (macro tiles drop below the hero via `ViewThatFits`/`isAccessibilitySize`) rather than shrinking or clipping the number.
-- **VoiceOver reading order on Today:** hero calories first → macro tiles (each a single combined element) → check-in/log actions. Mark section titles `.isHeader`. Hide decorative ring fills/background art with `.accessibilityHidden(true)`.
-- **The celebration must respect Reduce Motion:** the goal-hit burst/confetti is guarded by `\.accessibilityReduceMotion` — when on, show the success state with a cross-fade or instantly, no springs or particles.
-- Charts on Progress: give each series an `.accessibilityLabel`/`.accessibilityValue` (or Swift Charts' audio-graph support) — a bare chart is invisible to VoiceOver. See `ios-charts-and-data-visualization`.
-
-Pairs with: `ios-typography` (Dynamic Type styles, scaling), `ios-color-and-materials` (semantic colors, contrast, Reduce Transparency), `accessibility-and-inclusive-design` (cross-platform WCAG 2.2 foundation), `ios-charts-and-data-visualization` (accessible charts).
+Related skills, when installed, include `ios-typography`, `ios-color-and-materials`, `accessibility-and-inclusive-design`, `ios-charts-and-data-visualization`.

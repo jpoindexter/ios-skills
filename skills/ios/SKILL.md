@@ -7,9 +7,13 @@ description: "Use when the user invokes /ios, or when starting ANY native iOS/Sw
 
 ## Overview
 
-The ios-* family is 15 reference skills. Loading all of them drowns the context; loading none means designing from memory — which misses the concrete specs (point values, contrast floors, current SwiftUI APIs) the skills exist to carry. This dispatcher routes a task to the 2–4 skills that carry its specs.
+Choose two to four relevant references from the installed iOS skills. Start with the target platform, deployment version and the current product’s components.
 
-**Resolve the target first**: the screen/component/flow named in the argument, else the iOS work active in the conversation. State it in one line, then load the routed skills via the Skill tool and apply them while working — this is a router, not a checklist to recite.
+Identify the target screen, component or flow before selecting references.
+
+## Resolving references
+
+Check the current host’s enabled skills first. Use the registered name and path, including any plugin namespace. Load the selected instructions through the host’s skill tool or read its `SKILL.md` directly. Some rows include optional companion packs. If a specialist is absent, use the closest installed reference or the project’s documented standards. State any missing coverage. Never assume a sample app’s settings apply.
 
 ## Routing Table
 
@@ -35,5 +39,5 @@ The ios-* family is 15 reference skills. Loading all of them drowns the context;
 - **Load at most 4 per pass.** A task matching several rows → primary row first, then the single most load-bearing skill from the secondary row.
 - **`ios26-hig-patterns` rides along on anything visual and new** — it carries the platform baseline (floating tab bar, detents, 44pt targets, safe areas) the other skills assume.
 - **Never substitute the web skills** (`hallmark`, `components-and-states` CSS patterns) for native iOS screens; cross-platform principles come from the /design family only as a supplement, never a replacement.
-- **Accessibility is not optional extra routing**: any shipped-screen review includes ios-accessibility even if the row doesn't list it.
-- Name which skills you loaded, per the always-on design-skill discipline in CLAUDE.md.
+- **Accessibility is not optional extra routing**: check accessibility on every shipped screen. If `ios-accessibility` is absent, use `accessibility-and-inclusive-design` with native controls, Dynamic Type and VoiceOver.
+- Name the skills you actually applied.

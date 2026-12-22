@@ -142,11 +142,4 @@ try engine.makePlayer(with: pattern).start(atTime: CHHapticTimeImmediate)
 ## 8. Mistakes that read as cheap / amateur
 Overriding the edge-swipe back or pull-to-refresh · a hidden custom gesture with no affordance · haptic with no matching visual · `.heavy`/`.success` fired on every tap (alarm fatigue) · haptics inside a tight drag/scroll loop · reaching for Core Haptics when `.impact(.soft)` would do · forgetting iPad/older devices have no haptics and shipping it as the only confirmation · using `.error` for a benign event · re-implementing swipe-to-delete by hand instead of `.swipeActions`.
 
-## 9. Greg application
-- **Logged-meal rows:** `.swipeActions(edge: .trailing, role: .destructive)` for delete; `.contextMenu` for Edit/Duplicate on long-press. Don't hand-roll either — and keep the row's horizontal swipe from fighting the edge-back gesture. On iOS 27, if the log list ever moves off `List` into a `LazyVStack`/`ScrollView` (e.g. a denser custom layout), add `.swipeActionsContainer()` to the scroll view to keep swipe-to-delete working, and `.reorderable()` + `.reorderContainer(for:)` if rows ever need reordering — no `EditMode` plumbing.
-- **Log-confirm:** `.sensoryFeedback(.success, trigger: didLog)` the instant a meal commits, paired with the tile's color-block settle — outcome haptic, once.
-- **Over-target (the adaptation trigger):** when a log pushes the day over the calorie target, `.sensoryFeedback(.warning, trigger: dayCalories) { _, n in n > target }` alongside the macro tile turning its warning color — the haptic reinforces the visual, never replaces it.
-- **Serving stepper** (black photo-detail review screen): `.sensoryFeedback(.selection, trigger: servings)` so each tick lands like a native picker; respect the system back-swipe out of that detail screen.
-- **Restraint:** Today/Progress are glanceable — no haptics on scroll, chart render, or passive metric updates. Reserve feel for *commit*, *over-target*, and *stepper*. No Core Haptics in v0; the three families cover every Greg moment.
-
-Pairs with: `ios-components` (the controls these gestures live on), `ios-motion-and-animation` (the visual that must accompany each haptic), `multimodal-voice-and-haptics` (cross-modal feedback strategy), `ios-flows-and-patterns` (where in a flow each affordance belongs).
+Related skills, when installed, include `ios-components`, `ios-motion-and-animation`, `multimodal-voice-and-haptics`, `ios-flows-and-patterns`.

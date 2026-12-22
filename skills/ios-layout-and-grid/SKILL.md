@@ -54,12 +54,4 @@ The big layout shift this cycle: **iPhone apps become resizable**. The window is
 - **Toolbar control as the canvas resizes:** new modifiers tune how chrome adapts — **`visibilityPriority`** keeps key toolbar groups visible when width shrinks, **`toolbarOverflowMenu`** parks low-priority items in an overflow menu, and **`toolbarMinimizeBehavior`** collapses the nav bar on scroll. Use these instead of letting bars truncate at narrow widths. [Apple, WWDC 2026]
 - **Still holds at every size:** the 8pt grid, 44pt targets, `systemMinimumLayoutMargins` (16/20pt), `readableContentGuide`, and reading `safeAreaInsets` are all **size-agnostic** — they're exactly what makes a resizable layout behave. Don't replace them; lean on them harder.
 
-## 8. Greg application
-- Lock the spacing scale to 4/8/12/16/24/32; `GregCard` padding to a grid multiple; one 16pt screen gutter, one consistent inter-card gap.
-- Use a **2-up `LazyVGrid`** for the macro tiles (protein/carbs/fat/cost) instead of stacking full-width cards — cuts vertical scroll, each tile ≈170pt.
-- Read `safeAreaInsets` for any custom bottom affordance; never hard-code a bottom pad above the tab bar.
-- Set `VStack(spacing:)` explicitly everywhere (don't rely on the adaptive default) so the rhythm is intentional.
-- Keep every tap target ≥44pt; gain density by tightening text/dividers and going multi-column, not by shrinking controls.
-- **iOS 27 resizability (§7):** make the macro tiles width-driven, not device-driven — drive column count off available width (`.adaptive(minimum:)` or `ViewThatFits`) so the 2-up tile grid reflows to 3-up/4-up on a wider canvas instead of stretching. Drag-test in Xcode 27's resizable Live Preview. Don't lock orientation or assume 390pt.
-
-Pairs with: `ios-typography` (type rhythm), `ios-liquid-glass-swiftui` (floating chrome), `dense-no-scroll-layout` (cross-platform density), `ios-components` (bar heights/insets).
+Related skills, when installed, include `ios-typography`, `ios-liquid-glass-swiftui`, `dense-no-scroll-layout`, `ios-components`.
